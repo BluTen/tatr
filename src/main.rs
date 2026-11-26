@@ -28,6 +28,9 @@ pub(crate) enum Commands {
     /// List tasks
     Ls(LsArgs),
 
+    /// Status and tag statistic tasks
+    Summary(SummaryArgs),
+
     /// Eh dont worry about it
     #[command(hide = true)]
     Meow,
@@ -42,6 +45,8 @@ fn main() {
         Commands::New(args) => cmds::new(args),
 
         Commands::Ls(args) => cmds::ls(args),
+
+        Commands::Summary(args) => cmds::summary(args),
 
         Commands::Meow => {
             println!("mrawww!");

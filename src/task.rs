@@ -22,8 +22,14 @@ impl FromStr for Title {
     }
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub(crate) struct Tag(String);
+
+impl Tag {
+    pub(crate) fn as_str(&self) -> &str {
+        &self.0
+    }
+}
 
 impl fmt::Display for Tag {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
@@ -59,7 +65,7 @@ impl FromStr for Tag {
     }
 }
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub(crate) enum Status {
     Open,
     Closed,
@@ -92,15 +98,15 @@ impl FromStr for Status {
 
 #[derive(Debug)]
 pub(crate) struct Task {
-    title: Title,
+    pub(crate) title: Title,
 
     pub(crate) status: Status,
-    tags: Vec<Tag>,
+    pub(crate) tags: Vec<Tag>,
     pub(crate) priority: i32,
 
-    other_properties: HashMap<String, String>,
+    pub(crate) other_properties: HashMap<String, String>,
 
-    content: String,
+    pub(crate) content: String,
 }
 
 impl Task {
